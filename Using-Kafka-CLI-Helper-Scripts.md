@@ -25,13 +25,13 @@ Some use-case examples:
    * `k-avro-console-consumer dev-host.my-company.com --topic my-new-avro-topic`
 1. PPV a new message value field from a QA topic:
    * `k-console-consumer qa --topic event-call-detail-update | grep -Eo '"source_customer_id":"[^"]+"'`
-   * `k-avro-console-consumer qa --topic event-call-adtrack-data-adapter | grep -Eo '"caller_info_email":"[^"]+"'`
+   * `k-avro-console-consumer qa --topic event-call-data-adapter | grep -Eo '"caller_info_email":"[^"]+"'`
 1. Get a sampling of messages from a Production Topic:
    * `k-console-consumer prod --topic event-call-end --from-beginning --max-messages 10`
    * `k-avro-console-consumer prod --topic event-call-transcript --from-beginning --max-messages 2`
 1. Print the value a bad message from a production topic:
-   * `k-avro-console-consumer prod --topic event-call-adtrack-data-adapter --partition 0 --offset 20377 --max-messages 1`
-   * Or, in the case of an Avro encoding issue, use the standard consumer the same way: `k-console-consumer prod --topic event-call-adtrack-data-adapter --partition 0 --offset 20377 --max-messages 1`
+   * `k-avro-console-consumer prod --topic event-call-data-adapter --partition 0 --offset 20377 --max-messages 1`
+   * Or, in the case of an Avro encoding issue, use the standard consumer the same way: `k-console-consumer prod --topic event-call-data-adapter --partition 0 --offset 20377 --max-messages 1`
 
 ### Console Producer Use-Cases
 1. Add new messages to a local topic or Dev Host topic:
